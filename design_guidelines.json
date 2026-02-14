@@ -1,0 +1,189 @@
+{
+  "identity": {
+    "persona": "E1",
+    "mission": "Create a top 1% cybersecurity design that fuses high-tech aesthetics with blockchain visuals. Reject generic templates.",
+    "principles": [
+      "Fusion over Imitation: Mix Cyberpunk + Enterprise SaaS.",
+      "Emotion First: The user must feel 'Protected' and 'Powerful'.",
+      "Content is King: Every pixel tells the story of threat detection.",
+      "Zoom In: Focus on data granularity.",
+      "Negative Space: Use deep void blacks to let neon pop.",
+      "Contrast: High contrast for readability in dark mode."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Unbounded, sans-serif",
+      "body": "Rajdhani, sans-serif",
+      "mono": "Space Mono, monospace"
+    },
+    "scaling": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tighter",
+      "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body": "text-base md:text-lg leading-relaxed text-slate-400",
+      "small": "text-sm text-slate-500"
+    },
+    "imports": [
+      "https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    ]
+  },
+  "colors": {
+    "theme": "dark",
+    "palette": {
+      "background": {
+        "default": "#020617",
+        "paper": "#0f172a",
+        "subtle": "#1e293b"
+      },
+      "primary": {
+        "main": "#00f0ff",
+        "light": "#67e8f9",
+        "dark": "#0891b2",
+        "contrastText": "#000000"
+      },
+      "secondary": {
+        "main": "#7c3aed",
+        "light": "#a78bfa",
+        "dark": "#5b21b6",
+        "contrastText": "#ffffff"
+      },
+      "accent": {
+        "success": "#10b981",
+        "warning": "#f59e0b",
+        "error": "#ef4444",
+        "info": "#3b82f6"
+      },
+      "text": {
+        "primary": "#f8fafc",
+        "secondary": "#94a3b8",
+        "disabled": "#475569"
+      }
+    },
+    "gradients": {
+      "cyber": "bg-gradient-to-r from-cyan-500 to-blue-500",
+      "blockchain": "bg-gradient-to-br from-violet-600 to-indigo-600",
+      "glass": "bg-slate-900/40 backdrop-blur-xl border border-white/10",
+      "glass_hover": "hover:bg-slate-800/60 hover:border-cyan-500/50 transition-all duration-300"
+    }
+  },
+  "layout": {
+    "spacing_scale": {
+      "container_padding": "px-4 md:px-8 lg:px-16",
+      "section_gap": "gap-16 md:gap-24 lg:gap-32",
+      "component_gap": "gap-4 md:gap-6"
+    },
+    "grid_systems": {
+      "bento": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[minmax(180px,auto)]",
+      "dashboard": "grid grid-cols-1 md:grid-cols-4 lg:grid-cols-12 gap-4"
+    },
+    "constraints": {
+      "max_width": "max-w-7xl mx-auto"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-cyan-500 text-black font-bold uppercase tracking-widest hover:bg-cyan-400 shadow-[0_0_20px_-5px_rgba(6,182,212,0.5)] transition-all active:scale-95",
+      "secondary": "border border-slate-700 bg-transparent text-cyan-400 hover:border-cyan-500 hover:text-cyan-300 hover:bg-cyan-950/30 uppercase tracking-widest transition-all",
+      "ghost": "text-slate-400 hover:text-white hover:bg-slate-800/50"
+    },
+    "cards": {
+      "glass": "relative overflow-hidden rounded-xl border border-slate-800 bg-slate-950/50 p-6 backdrop-blur-md transition-all hover:border-cyan-500/50 hover:shadow-[0_0_30px_-10px_rgba(6,182,212,0.15)] group",
+      "feature": "flex flex-col gap-4 p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 hover:border-violet-500/50 transition-colors"
+    },
+    "inputs": {
+      "default": "bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-slate-200 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder:text-slate-600"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "neon_blue": "shadow-[0_0_20px_rgba(6,182,212,0.5)]",
+      "neon_purple": "shadow-[0_0_20px_rgba(124,58,237,0.5)]"
+    },
+    "borders": {
+      "subtle": "border border-white/5",
+      "highlight": "border border-cyan-500/50"
+    },
+    "effects": {
+      "glow_text": "drop-shadow-[0_0_10px_rgba(6,182,212,0.8)]",
+      "scanline": "bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))]"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "variants": {
+      "fade_up": {
+        "initial": { "opacity": 0, "y": 20 },
+        "whileInView": { "opacity": 1, "y": 0 },
+        "viewport": { "once": true },
+        "transition": { "duration": 0.5, "ease": "easeOut" }
+      },
+      "stagger_container": {
+        "hidden": { "opacity": 0 },
+        "show": {
+          "opacity": 1,
+          "transition": {
+            "staggerChildren": 0.1
+          }
+        }
+      },
+      "hover_scale": {
+        "whileHover": { "scale": 1.02 },
+        "transition": { "type": "spring", "stiffness": 400, "damping": 10 }
+      }
+    }
+  },
+  "3d_strategy": {
+    "library": "react-three-fiber",
+    "components": [
+      {
+        "name": "GlobalNetwork",
+        "description": "Interactive globe with connecting nodes representing global threat monitoring.",
+        "lib": "react-globe-gl or custom R3F points"
+      },
+      {
+        "name": "BlockchainBlocks",
+        "description": "Floating cubes connected by beams of light, representing immutable security ledgers.",
+        "lib": "R3F + Drei (Box, Line)"
+      },
+      {
+        "name": "ParticleField",
+        "description": "Background ambient dust/network nodes.",
+        "lib": "R3F Points or tsparticles"
+      }
+    ]
+  },
+  "assets": {
+    "icons": "lucide-react (default), @phosphor-icons/react (for tech/cyber specific)",
+    "images": [
+      {
+        "category": "backgrounds",
+        "url": "https://images.unsplash.com/photo-1762279389083-abf71f22d338?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Abstract lines and graphs"
+      },
+      {
+        "category": "abstract_art",
+        "url": "https://images.unsplash.com/photo-1765410845769-9c931a7728b7?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "description": "Abstract glitch art"
+      }
+    ]
+  },
+  "universal_guidelines": [
+    "Do NOT use 'Inter' for Headings. Use 'Unbounded'.",
+    "Do NOT use white backgrounds. This is a cyber-security product.",
+    "Do NOT use simple linear gradients. Use radial gradients or mesh gradients.",
+    "Every interactive element MUST have a hover state that 'glows'.",
+    "Use 'data-testid' on all interactive elements.",
+    "Ensure contrast ratios are met (4.5:1) even in dark mode.",
+    "Use 'sonner' for toasts.",
+    "Use 'lucide-react' for general icons."
+  ],
+  "instructions_to_main_agent": [
+    "1. Setup Tailwind config first to include the custom colors and fonts.",
+    "2. Install required dependencies: `framer-motion`, `three`, `@react-three/fiber`, `@react-three/drei`, `lucide-react`, `clsx`, `tailwind-merge`.",
+    "3. Create the Hero section with a 3D Canvas background.",
+    "4. Build the Dashboard with 'fake' real-time data using `setInterval`.",
+    "5. Ensure the 'Contact' form is UI-only but fully validated.",
+    "6. Use the provided image URLs for abstract backgrounds where appropriate."
+  ]
+}
