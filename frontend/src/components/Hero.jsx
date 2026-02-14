@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Sphere, Box, Line } from '@react-three/drei';
+import { OrbitControls, Box } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from 'framer-motion';
 import { Shield, ArrowRight } from 'lucide-react';
@@ -11,11 +11,15 @@ const BlockchainNode = ({ position, index }) => {
 
   useFrame((state) => {
     const time = state.clock.getElapsedTime();
-    meshRef.current.rotation.x = time * 0.3 + index;
-    meshRef.current.rotation.y = time * 0.5 + index;
+    if (meshRef.current) {
+      meshRef.current.rotation.x = time * 0.3 + index;
+      meshRef.current.rotation.y = time * 0.5 + index;
+    }
     
-    const pulse = Math.sin(time * 2 + index) * 0.5 + 0.5;
-    glowRef.current.scale.setScalar(1 + pulse * 0.2);
+    if (glowRef.current) {
+      const pulse = Math.sin(time * 2 + index) * 0.5 + 0.5;
+      glowRef.current.scale.setScalar(1 + pulse * 0.2);
+    }
   });
 
   return (
@@ -41,20 +45,6 @@ const BlockchainNode = ({ position, index }) => {
   );
 };
 
-const ConnectionLine = ({ start, end }) => {
-  const points = [new THREE.Vector3(...start), new THREE.Vector3(...end)];
-  
-  return (
-    <Line
-      points={points}
-      color="#7c3aed"
-      lineWidth={2}
-      transparent
-      opacity={0.6}
-    />
-  );
-};
-
 const ParticleField = () => {
   const particlesRef = useRef();
   const count = 100;
@@ -70,7 +60,9 @@ const ParticleField = () => {
   }, []);
 
   useFrame((state) => {
-    particlesRef.current.rotation.y = state.clock.getElapsedTime() * 0.05;
+    if (particlesRef.current) {
+      particlesRef.current.rotation.y = state.clock.getElapsedTime() * 0.05;
+    }
   });
 
   return (
@@ -103,14 +95,6 @@ const BlockchainScene = () => {
     [2, -1, 1],
   ];
 
-  const connections = [
-    [nodes[0], nodes[1]],
-    [nodes[1], nodes[2]],
-    [nodes[2], nodes[4]],
-    [nodes[4], nodes[3]],
-    [nodes[3], nodes[0]],
-  ];
-
   return (
     <>
       <ambientLight intensity={0.5} />
@@ -121,10 +105,6 @@ const BlockchainScene = () => {
       
       {nodes.map((pos, idx) => (
         <BlockchainNode key={idx} position={pos} index={idx} />
-      ))}
-      
-      {connections.map((conn, idx) => (
-        <ConnectionLine key={idx} start={conn[0]} end={conn[1]} />
       ))}
       
       <OrbitControls
